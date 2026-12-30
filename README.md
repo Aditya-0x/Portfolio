@@ -1,56 +1,49 @@
-# Aditya Verma | Systems & Machine Learning Engineer Portfolio
+# Aditya Verma — Portfolio (`aditya-portfolio-next`)
 
-A premium, interactive, and high-performance portfolio website engineered to showcase systems programming, high-efficiency architectures, and generative AI pipelines. Designed under the design philosophy: **"ETHEREAL BUILD. BRUTAL LOGIC."**
+Personal engineering portfolio built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, **GSAP**, and **Lenis** — structured as a lean 6-chapter editorial showcase (`5,898px` total scroll height on `1536×700`, zero horizontal overflow).
 
----
+## Architecture (6 Chapters)
 
-## ⚡ Performance Optimizations (120fps+ Lock)
+All active components live in `src/components/oryzo/` and read structured content from `src/data/content.ts`:
 
-This site is optimized to run at a lock-step **120fps+** on high-refresh-rate displays through custom architectural choices:
-- **Compositor-Only Custom Cursor**: Mouse tracking runs entirely on `translate3d(x, y, 0)` transforms instead of standard `left` and `top` properties to avoid browser layout recalculation.
-- **Throttled Preloader (30fps)**: The Three.js particle sphere and loading text counter are throttled to a cinematic 30fps to ensure consistent CPU/GPU frames and a filmic transition, freeing resource context before navigating.
-- **Optimized WebGL background**: Downscaled WebGL background shader resolution scaling to optimize fragment shader pixel calculations by 75% on lower-end/integrated GPUs.
-- **Viewport-Aware Particle Canvases**: Dynamic IntersectionObservers dynamically pause rendering loops (`requestAnimationFrame`) for background particle canvases whenever they are scrolled out of the viewport.
+1. **Hero (`OryzoSunlitHero.tsx`)** — Sunlit studio desk backdrop (`public/oryzo/hero-desk-clean.jpg`), display wordmark, pitch, and cycling `16:9` dark-mode project reel.
+2. **Selected Systems (`OryzoSunlitFeatures.tsx` + `ProjectInlineLab.tsx`)** — 4 core builds with animated shutter transitions, per-project KPIs, and inline interactive labs:
+   - **01 Med-Verify Pro** — Clinical claim verifier & generic medicine finder *(with inline Breaker Lab)*
+   - **02 RepoLens** — Live codebase & PR onboarding agent powered by Gemini long-context caching
+   - **03 Cruux** — Abstractive summarization pipeline (`Qwen + BART · QLoRA` + FastAPI Studio)
+   - **04 Kinetic Canvas** — C-backed Garbage Collection Visualizer *(with inline GC Heap Lab)*
+3. **Pure Java Case Study (`OryzoTectonicCream.tsx`)** — Parting tectonic reveal highlighting **Recall** (`0.25 ms`, `~18 MB`, `54/54` tests) and the EduNiketan internship.
+4. **Architecture Stack (`OryzoProductStage.tsx` + `StackLayerDiagram.tsx`)** — Cursor-tilted 4-layer isometric stack diagram (`Full-Stack`, `Cloud & OS`, `Applied AI`).
+5. **CV Spread (`OryzoPaperSection.tsx`)** — Balanced 2-column resume spread with color-graded portrait (`public/aditya-portrait.jpg`), education, leadership, honours, certifications, and copyable `citation.bib`.
+6. **Footer (`OryzoFooterExact.tsx` + `FooterSignalCanvas.tsx`)** — Subtle signal-trace canvas, copyable URL card, and direct `mailto:` composer.
 
----
+## Project Assets (`public/projects/`)
 
-## 🚀 Key Features
+All project previews are captured in **dark mode** at `2880×1720` (`2×` Retina):
+- `medverify.png` — Med-Verify Pro
+- `repolens.png` — RepoLens (`API online v0.1.0`)
+- `cruux.png` — Cruux / Prism Studio
+- `gc_visualizer.png` — Garbage Collection Visualizer (matte profiler UI, Mark & Sweep mid-collection)
+- `smart_contact_dashboard.png` — Recall (Pure Java CRM)
 
-* **Custom Glassmorphic Cursor**: A state-aware cursor that adjusts borders, size, and applies a hardware-accelerated `backdrop-filter: blur(...)` glow when hovering over projects or navbar items.
-* **WebGL swirl Background**: Real-time fluid swirling light leaks and grain effects generated entirely on a custom fragment shader.
-* **Interactive Canvas Networks**: A low-CPU particle lattice network simulation that reacts to cursor position in hero and project sections.
-* **Secure Telemetry Console**: A custom contact page featuring a secure RSA-4096 / AES-256 session logging transmission simulator.
+## Optimizations Applied
 
----
+- `next.config.ts`: AVIF/WebP image optimization (`minimumCacheTTL: 30d`), `compress: true`, `poweredByHeader: false`.
+- Removed unused heavy dependencies (`three`, `@types/three`, `split-type`) and 18 unused legacy pre-redesign components under `src/components/`.
+- Single-chapter GSAP + ScrollTrigger entrance motion respecting `prefers-reduced-motion`; rAF-throttled header auto-inversion; lightweight `0.84s` preloader.
+- Generated `opengraph-image.tsx`, `robots.ts`, and `sitemap.ts` via Next.js App Router metadata conventions.
 
-## 🛠️ Tech Stack
+## Commands
 
-- **Core**: HTML5, Vanilla JavaScript (ES6+), CSS3
-- **Styling**: TailwindCSS (Custom configuration and utility plugins)
-- **3D Graphics**: Three.js (WebGL renderer with buffer geometries)
-- **Performance APIs**: IntersectionObserver, requestAnimationFrame, WebGL context
+```bash
+npm install
+npm run dev     # Start dev server (http://localhost:3000)
+npm run lint    # ESLint checks
+npm run build   # Production build
+npm run start   # Serve production build (e.g., npm run start -- -p 3005)
+```
 
----
+## Contact
 
-## 📦 Local Setup & Installation
-
-Since the portfolio is a static client-side application, you can run it directly:
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Aditya-0x/Portfolio.git
-   ```
-2. Navigate to the directory:
-   ```bash
-   cd Aditya_portfolio
-   ```
-3. Run a local development web server:
-   - Python:
-     ```bash
-     python -m http.server 8000
-     ```
-   - Node.js (via `serve` or `live-server`):
-     ```bash
-     npx serve .
-     ```
-4. Access the site in your browser at `http://localhost:8000`.
+- **Aditya Verma** — B.Tech CSE (AI & ML Minor), Lovely Professional University (`Class of 2028`)
+- Email: `adive00001@gmail.com` · GitHub: [Aditya-0x](https://github.com/Aditya-0x) · LinkedIn: [adivee](https://www.linkedin.com/in/adivee)
